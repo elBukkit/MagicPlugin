@@ -155,6 +155,7 @@ public class SchematicUtilsBase implements com.elmakers.mine.bukkit.utility.plat
         List<Object> palette = nbtUtils.getTagList(nbtData, "palette");
 
         int[] blockMap = null;
+        List<Object> tileEntityData = new ArrayList<>();
         Map<Integer, String> paletteMap = null;
         if (palette != null && blocks != null) {
             // Load blocks
@@ -168,7 +169,16 @@ public class SchematicUtilsBase implements com.elmakers.mine.bukkit.utility.plat
                 int blockIndex = x + (y * length + z) * width;
                 if (blockIndex < 0 || blockIndex >= blockMap.length) continue;
                 int state = nbtUtils.getInt(blockEntry, "state", 0);
+                Object data = nbtUtils.getTag(blockEntry, "nbt");
                 blockMap[blockIndex] = state;
+                if (data != null) {
+                    int[] blockPos = new int[3];
+                    blockPos[0] = x;
+                    blockPos[1] = y;
+                    blockPos[2] = z;
+                    nbtUtils.setIntArray(data, "Pos", blockPos);
+                    tileEntityData.add(data);
+                }
             }
 
             // Map Palette
@@ -180,7 +190,7 @@ public class SchematicUtilsBase implements com.elmakers.mine.bukkit.utility.plat
 
         Collection<Object> entityData = nbtUtils.getTagList(nbtData, "Entities");
         Vector origin = new Vector(0, 0, 0);
-        schematic.load(width, height, length, blockMap, null, paletteMap, null, entityData, origin);
+        schematic.load(width, height, length, blockMap, null, paletteMap, tileEntityData, entityData, origin);
         return true;
     }
 

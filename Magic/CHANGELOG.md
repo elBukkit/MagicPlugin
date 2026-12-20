@@ -7,6 +7,8 @@
 
  - Fix errors from concurrent entity spawning in SpawnPopulator
  - Fix ValhallaMMO Magic skill integration
+ - Fix pasting blocks from structures and schematics with tile entity data on 26.1 and up
+   - This is probably still broken from 1.21.4 to 26.1
 
 ## Additions
 

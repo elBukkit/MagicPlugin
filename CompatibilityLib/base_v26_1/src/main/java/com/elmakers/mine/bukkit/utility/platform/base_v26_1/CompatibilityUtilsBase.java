@@ -218,6 +218,7 @@ import net.minecraft.world.entity.projectile.hurtingprojectile.Fireball;
 import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -2006,8 +2007,10 @@ public class CompatibilityUtilsBase implements CompatibilityUtils {
     }
 
     @Override
-    public Object getTileEntity(Location location) {
-        throw new UnsupportedOperationException("The getTileEntity method is no longer supported");
+    public BlockEntity getTileEntity(Location location) {
+        ServerLevel world = ((CraftWorld)location.getWorld()).getHandle();
+        BlockPos blockPos = new BlockPos(location.getBlockX(), location.getBlockY(), location.getBlockZ());
+        return world.getBlockEntity(blockPos);
     }
 
     @Override
@@ -2039,10 +2042,25 @@ public class CompatibilityUtilsBase implements CompatibilityUtils {
 
     @Override
     public void setTileEntityData(Location location, Object data) {
-        if (location == null || data == null || !(data instanceof BlockState)) return;
-        BlockState blockState = (BlockState)data;
-        blockState.copy(location);
-        blockState.update();
+        if (location == null || data == null) return;
+        if (data instanceof BlockState) {
+            BlockState blockState = (BlockState)data;
+            blockState.copy(location);
+            blockState.update();
+        }
+        if (data instanceof CompoundTag) {
+            BlockEntity tileEntity = getTileEntity(location);
+            if (tileEntity == null) return;
+            CompoundTag tag = (CompoundTag)data;
+            // We need to copy the tag, otherwise this will modify the item being used
+            tag = tag.copy();
+            tag.putInt("x", location.getBlockX());
+            tag.putInt("y", location.getBlockY());
+            tag.putInt("z", location.getBlockZ());
+            ValueInput valueInput = TagValueInput.create(ProblemReporter.DISCARDING, tileEntity.getLevel().registryAccess(), (CompoundTag)tag);
+            tileEntity.loadWithComponents(valueInput);
+            tileEntity.setChanged();
+        }
     }
 
     @Override
