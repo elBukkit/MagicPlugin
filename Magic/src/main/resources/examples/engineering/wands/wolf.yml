@@ -28,7 +28,7 @@ wolf:
     - regeneration
   spells:
     # Hotbar 1, main
-    - levitate
+    - superfly
     - fling
     - blink
     - superheal
