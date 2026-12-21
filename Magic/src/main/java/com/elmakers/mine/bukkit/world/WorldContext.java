@@ -1,6 +1,7 @@
 package com.elmakers.mine.bukkit.world;
 
 import java.util.Random;
+import java.util.SplittableRandom;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -14,6 +15,7 @@ public abstract class WorldContext {
     protected final int worldX;
     protected final int worldZ;
     protected final IntVector offset;
+    protected SplittableRandom stableRandom;
 
     public WorldContext(@NotNull Random random, int chunkX, int chunkZ, IntVector offset) {
         this.random = random;
@@ -77,4 +79,11 @@ public abstract class WorldContext {
     public abstract int getMaxHeight();
 
     public abstract int getMinHeight();
+
+    public synchronized SplittableRandom getStableRandom() {
+        if (stableRandom == null) {
+            stableRandom = RandomUtils.getStableRandom(getSeed(), chunkX, chunkZ);
+        }
+        return stableRandom;
+    }
 }

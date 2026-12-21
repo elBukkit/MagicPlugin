@@ -5,7 +5,6 @@ import java.util.SplittableRandom;
 import org.bukkit.configuration.ConfigurationSection;
 
 import com.elmakers.mine.bukkit.utility.random.DistanceWeighted;
-import com.elmakers.mine.bukkit.utility.random.RandomUtils;
 import com.elmakers.mine.bukkit.world.WorldContext;
 import com.elmakers.mine.bukkit.world.WorldController;
 import com.elmakers.mine.bukkit.world.generator.BaseChunkGenerator;
@@ -22,13 +21,13 @@ public class ProbabilityGenerator extends OptionalGenerator {
         return generator != null;
     }
 
-    protected boolean isValid(long worldSeed, int chunkX, int chunkZ) {
-        SplittableRandom random = RandomUtils.getStableRandom(worldSeed, chunkX, chunkZ);
-        return random.nextDouble() < probability.getWeight(chunkX, chunkZ);
+    protected boolean isValid(WorldContext context) {
+        SplittableRandom random = context.getStableRandom();
+        return random.nextDouble() < probability.getWeight(context.getChunkX(), context.getChunkZ());
     }
 
     @Override
     protected BaseChunkGenerator getGenerator(WorldContext context) {
-        return isValid(context.getSeed(), context.getChunkX(), context.getChunkZ()) ? generator : null;
+        return isValid(context) ? generator : null;
     }
 }

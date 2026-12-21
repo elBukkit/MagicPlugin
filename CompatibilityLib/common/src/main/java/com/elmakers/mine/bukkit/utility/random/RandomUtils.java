@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 import java.util.SplittableRandom;
+import java.util.random.RandomGenerator;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -349,7 +350,7 @@ public class RandomUtils {
     }
 
     @Nullable
-    public static <T> T getDistanceWeighted(List<DistanceWeightedValue<T>> options, long worldSeed, int chunkX, int chunkZ) {
+    public static <T> T getDistanceWeighted(List<DistanceWeightedValue<T>> options, RandomGenerator random, int chunkX, int chunkZ) {
         double totalWeight = 0;
         final int x = chunkX * 16;
         final int z = chunkZ * 16;
@@ -360,7 +361,7 @@ public class RandomUtils {
             return null;
         }
 
-        double weight = getStableRandom(worldSeed, chunkX, chunkZ).nextDouble(totalWeight);
+        double weight = random.nextDouble(totalWeight);
         for (DistanceWeightedValue<T> entry : options) {
             double entryWeight = entry.getWeight(x, z);
             if (entryWeight <= 0) {

@@ -50,6 +50,6 @@ public class RandomGenerator extends OptionalGenerator {
 
     @Override
     protected BaseChunkGenerator getGenerator(WorldContext context) {
-        return RandomUtils.getDistanceWeighted(generators, context.getSeed(), context.getChunkX(), context.getChunkZ());
+        return RandomUtils.getDistanceWeighted(generators, context.getStableRandom(), context.getChunkX(), context.getChunkZ());
     }
 }

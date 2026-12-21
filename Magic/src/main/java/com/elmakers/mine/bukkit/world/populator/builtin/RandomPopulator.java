@@ -48,6 +48,6 @@ public class RandomPopulator extends OptionalPopulator {
 
     @Override
     protected BaseBlockPopulator getPopulator(WorldContext context) {
-        return RandomUtils.getDistanceWeighted(populators, context.getSeed(), context.getChunkX(), context.getChunkZ());
+        return RandomUtils.getDistanceWeighted(populators, context.getStableRandom(), context.getChunkX(), context.getChunkZ());
     }
 }

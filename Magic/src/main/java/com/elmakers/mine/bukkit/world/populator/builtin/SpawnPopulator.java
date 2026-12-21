@@ -76,7 +76,7 @@ public class SpawnPopulator extends BaseBlockPopulator {
         final Random random = context.getRandom();
 
         final int baseY = world.getGroundLevel();
-        EntityData entityData = RandomUtils.getDistanceWeighted(spawns, context.getSeed(), context.getChunkX(), context.getChunkZ());
+        EntityData entityData = RandomUtils.getDistanceWeighted(spawns, context.getStableRandom(), context.getChunkX(), context.getChunkZ());
         if (entityData == null) return;
 
         boolean spawned = false;

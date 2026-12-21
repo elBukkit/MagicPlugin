@@ -5,7 +5,6 @@ import java.util.SplittableRandom;
 import org.bukkit.configuration.ConfigurationSection;
 
 import com.elmakers.mine.bukkit.utility.random.DistanceWeighted;
-import com.elmakers.mine.bukkit.utility.random.RandomUtils;
 import com.elmakers.mine.bukkit.world.WorldContext;
 import com.elmakers.mine.bukkit.world.populator.BaseBlockPopulator;
 import com.elmakers.mine.bukkit.world.populator.OptionalPopulator;
@@ -22,11 +21,11 @@ public class ProbabilityPopulator extends OptionalPopulator {
 
     @Override
     protected BaseBlockPopulator getPopulator(WorldContext context) {
-        return isValid(context.getSeed(), context.getChunkX(), context.getChunkZ()) ? populator : null;
+        return isValid(context) ? populator : null;
     }
 
-    protected boolean isValid(long worldSeed, int chunkX, int chunkZ) {
-        SplittableRandom random = RandomUtils.getStableRandom(worldSeed, chunkX, chunkZ);
-        return random.nextDouble() < probability.getWeight(chunkX, chunkZ);
+    protected boolean isValid(WorldContext context) {
+        SplittableRandom random = context.getStableRandom();
+        return random.nextDouble() < probability.getWeight(context.getChunkX(), context.getChunkZ());
     }
 }
