@@ -1,6 +1,21 @@
 bliss_houses:
   class: Random
   populators:
+    liminal_big_house:
+      weight: 10
+      populator:
+        class: Schematic
+        schematic: liminal_big_house
+    liminal_medium_house:
+      weight: 20
+      populator:
+        class: Schematic
+        schematic: liminal_medium_house
+    liminal_small_house:
+      weight: 30
+      populator:
+        class: Schematic
+        schematic: liminal_small_house
     house_1:
       weight: 1
       populator:
@@ -81,4 +96,4 @@ bliss_features:
       weight: 10
     bliss_tree:
       weight: 20
-    none: 100
+    none: 500

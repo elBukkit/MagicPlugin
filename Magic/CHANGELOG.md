@@ -18,6 +18,7 @@
 ## Liminal Deep
 
  - Added furniture to the office level
+ - Add custom houses to the neighborhood level
 
 # 11.3
 
