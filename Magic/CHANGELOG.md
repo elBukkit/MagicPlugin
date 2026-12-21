@@ -3,6 +3,8 @@
 
 # 11.4
 
+- Add 26.4 compatibility
+
 ## Fixes
 
  - Fix errors from concurrent entity spawning in SpawnPopulator
