@@ -182,6 +182,7 @@ import com.elmakers.mine.bukkit.utility.platform.base_v26_1.map.BufferedMapCanva
 import com.elmakers.mine.bukkit.utility.platform.base_v26_1.populator.OutOfBoundsEntityCleanup;
 import com.google.common.collect.Multimap;
 
+import de.slikey.effectlib.util.ParticleUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -1195,12 +1196,7 @@ public class CompatibilityUtilsBase implements CompatibilityUtils {
 
     @Override
     public Particle getParticle(String particleType) {
-        Particle particle = null;
-        try {
-            particle = Particle.valueOf(particleType.toUpperCase());
-        } catch (Exception ignored) {
-        }
-        return particle;
+        return ParticleUtil.getParticle(particleType);
     }
 
     @Override
