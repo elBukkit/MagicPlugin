@@ -79,6 +79,7 @@
         <module>v26_2_0</module>
         <module>base_v26_3</module>
         <module>v26_3_0</module>
+        <module>base_v26_4</module>
         <module>v26_4_0</module>
         <module>main</module>
     </modules>

@@ -1,17 +1,16 @@
-package com.elmakers.mine.bukkit.utility.platform.v26_4_0;
+package com.elmakers.mine.bukkit.utility.platform.base_v26_4;
 
 import org.bukkit.craftbukkit.entity.CraftEntityType;
 import org.bukkit.inventory.ItemStack;
 
 import com.elmakers.mine.bukkit.utility.platform.Platform;
-import com.elmakers.mine.bukkit.utility.platform.base_v26_1.NBTUtilsBase;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.component.TypedEntityData;
 
-public class NBTUtils extends NBTUtilsBase {
-    protected NBTUtils(final Platform platform) {
+public class NBTUtilsBase extends com.elmakers.mine.bukkit.utility.platform.base_v26_1.NBTUtilsBase {
+    protected NBTUtilsBase(final Platform platform) {
         super(platform);
     }
 

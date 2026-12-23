@@ -28,7 +28,7 @@
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>CompatibilityLib-base_v26_3</artifactId>
+            <artifactId>CompatibilityLib-base_v26_4</artifactId>
             <version>${project.version}</version>
             <scope>compile</scope>
         </dependency>
