@@ -28,6 +28,7 @@ public class RoomGenerator extends BaseChunkGenerator {
     private double doubleDoorProbability = 0.5;
     private double doubleWallProbability = 0;
     private double sunroofProbability = 1;
+    private double roofProbability = 1;
 
     private List<MaterialAndData> wallBlocks = Collections.emptyList();
     private List<MaterialAndData> ceilingBlocks = Collections.emptyList();
@@ -46,6 +47,7 @@ public class RoomGenerator extends BaseChunkGenerator {
         doubleDoorProbability = config.getDouble("double_door_probability", doubleDoorProbability);
         doubleWallProbability = config.getDouble("double_wall_probability", doubleWallProbability);
         sunroofProbability = config.getDouble("sunroof_probability", sunroofProbability);
+        roofProbability = config.getDouble("roof_probability", roofProbability);
         roofMaxHeight = config.getInt("roof_max_height", 0);
 
         wallBlocks = parseBlocks(config, "wall_blocks", "stones");
@@ -56,8 +58,7 @@ public class RoomGenerator extends BaseChunkGenerator {
 
     private BlockData getWindowBlock() {
         BlockData gatewayData = getController().getPlugin().getServer().createBlockData(Material.END_GATEWAY);
-        if (gatewayData instanceof EndGateway) {
-            EndGateway gateway = (EndGateway)gatewayData;
+        if (gatewayData instanceof final EndGateway gateway) {
             gateway.setAge(-Integer.MAX_VALUE);
         }
         return gatewayData;
@@ -88,6 +89,7 @@ public class RoomGenerator extends BaseChunkGenerator {
         final boolean hasXWindow = canHaveWindow && random.nextDouble() < windowProbability;
         final boolean hasZWindow = canHaveWindow && random.nextDouble() < windowProbability;
         final boolean hasSunRoof = random.nextDouble() < sunroofProbability;
+        final boolean hasRoof = random.nextDouble() < roofProbability;
         final boolean hasDoubleDoor = random.nextDouble() < doubleDoorProbability;
         final boolean hasDoubleWall = random.nextDouble() < doubleWallProbability;
         final boolean doorXSide = random.nextDouble() < 0.5;
@@ -115,7 +117,7 @@ public class RoomGenerator extends BaseChunkGenerator {
                 }
 
                 // Ceiling extends up to max ceiling height so rooms of differing heights align
-                if (!isSunRoof) {
+                if (!isSunRoof && hasRoof) {
                     for (int y = roofLevel; y <= roofMaxLevel + 1; y++) {
                         if (isSunRoofBorder && y == roofLevel) continue;
                         context.setBlock(x, y, z, ceilingBlock);

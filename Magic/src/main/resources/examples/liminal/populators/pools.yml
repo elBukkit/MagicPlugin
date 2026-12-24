@@ -149,3 +149,18 @@ pools_light:
     position: 8
     light_blocks:
       - sea_lantern
+
+pools_structure:
+  class: Schematic
+  y_offset: -1
+  fill_air: true
+  search: none
+  schematic:
+    - liminal/pools1
+    - liminal/pools2
+    - liminal/pools3
+    - liminal/pools4
+    - liminal/pools5
+    - liminal/pools6
+    - liminal/pools7
+    - liminal/pools8

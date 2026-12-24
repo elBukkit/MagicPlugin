@@ -1,5 +1,8 @@
 package com.elmakers.mine.bukkit.world.populator.builtin;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 import org.bukkit.Material;
@@ -13,13 +16,14 @@ import com.elmakers.mine.bukkit.magic.MagicController;
 import com.elmakers.mine.bukkit.utility.BoundingBox;
 import com.elmakers.mine.bukkit.utility.ConfigUtils;
 import com.elmakers.mine.bukkit.utility.random.IntegerRange;
+import com.elmakers.mine.bukkit.utility.random.RandomUtils;
 import com.elmakers.mine.bukkit.world.SearchType;
 import com.elmakers.mine.bukkit.world.populator.BaseBlockPopulator;
 import com.elmakers.mine.bukkit.world.populator.PopulatorContext;
 
 public class SchematicPopulator extends BaseBlockPopulator {
-    private String schematicName;
-    private Schematic schematic;
+    private List<String> schematicNames;
+    private Map<String, Schematic> schematicCache = new HashMap<>();
     private IntegerRange position;
     private SearchType searchType = SearchType.AREA_UP_MIN;
     private boolean fillAir = false;
@@ -27,9 +31,9 @@ public class SchematicPopulator extends BaseBlockPopulator {
 
     @Override
     public boolean onLoad(ConfigurationSection config) {
-        schematic = null;
-        schematicName = config.getString("schematic", "");
-        if (schematicName.isEmpty()) {
+        schematicCache.clear();
+        schematicNames = ConfigUtils.getStringList(config, "schematic");
+        if (schematicNames.isEmpty()) {
             world.getController().getLogger().warning("Schematic populator missing 'schematic' name");
             return false;
         }
@@ -45,11 +49,14 @@ public class SchematicPopulator extends BaseBlockPopulator {
         final Random random = context.getRandom();
 
         MagicController controller = getController();
+        final String schematicName = RandomUtils.getRandom(schematicNames, random);
+        Schematic schematic = schematicCache.get(schematicName);
         if (schematic == null) {
-            schematic = controller.loadSchematic(this.schematicName, true);
+            schematic = controller.loadSchematic(schematicName, true);
+            schematicCache.put(schematicName, schematic);
         }
         if (schematic == null || !schematic.isLoaded()) {
-            controller.getLogger().warning("Unknown schematic: " + this.schematicName);
+            controller.getLogger().warning("Unknown schematic: " + schematicName);
             return;
         }
 
