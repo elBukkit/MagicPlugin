@@ -21,6 +21,7 @@
 
  - Added furniture to the office level
  - Add custom houses to the neighborhood level
+ - Added custom structure rooms to the pool rooms
 
 # 11.3
 
