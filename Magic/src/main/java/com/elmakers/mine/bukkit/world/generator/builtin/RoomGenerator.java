@@ -26,6 +26,7 @@ public class RoomGenerator extends BaseChunkGenerator {
     private double islandProbability = 0.75;
     private double poolProbability = 0.75;
     private double doubleDoorProbability = 0.5;
+    private double doubleWallProbability = 0;
     private double sunroofProbability = 1;
 
     private List<MaterialAndData> wallBlocks = Collections.emptyList();
@@ -43,6 +44,7 @@ public class RoomGenerator extends BaseChunkGenerator {
         islandProbability = config.getDouble("island_probability", islandProbability);
         poolProbability = config.getDouble("pool_probability", poolProbability);
         doubleDoorProbability = config.getDouble("double_door_probability", doubleDoorProbability);
+        doubleWallProbability = config.getDouble("double_wall_probability", doubleWallProbability);
         sunroofProbability = config.getDouble("sunroof_probability", sunroofProbability);
         roofMaxHeight = config.getInt("roof_max_height", 0);
 
@@ -87,6 +89,7 @@ public class RoomGenerator extends BaseChunkGenerator {
         final boolean hasZWindow = canHaveWindow && random.nextDouble() < windowProbability;
         final boolean hasSunRoof = random.nextDouble() < sunroofProbability;
         final boolean hasDoubleDoor = random.nextDouble() < doubleDoorProbability;
+        final boolean hasDoubleWall = random.nextDouble() < doubleWallProbability;
         final boolean doorXSide = random.nextDouble() < 0.5;
         final boolean hasXDoor = hasDoubleDoor || doorXSide;
         final boolean hasZDoor = hasDoubleDoor || !doorXSide;
@@ -99,10 +102,12 @@ public class RoomGenerator extends BaseChunkGenerator {
                 final boolean isSunRoofBorder = hasSunRoof && !isSunRoof && x >= 6 && z >= 6 && x <= 10 && z <= 10;
 
                 // Walls and doorway
-                if ((hasXWall && z == 0) || (hasZWall && x == 0)) {
+                final boolean isXWall = z == 0 || (hasDoubleWall && z == 15);
+                final boolean isZWall = x == 0 || (hasDoubleWall && x == 15);
+                if ((hasXWall && isXWall) || (hasZWall && isZWall)) {
                     boolean isDoorway = (x >= doorwayLeft && x <= doorwayRight) || (z >= doorwayLeft && z <= doorwayRight);
-                    if (!hasXDoor && z == 0) isDoorway = false;
-                    else if (!hasZDoor && x == 0) isDoorway = false;
+                    if (!hasXDoor && isXWall) isDoorway = false;
+                    else if (!hasZDoor && isZWall) isDoorway = false;
                     for (int y = floorLevel + 1; y <= roofMaxLevel; y++) {
                         if (isDoorway && y <= doorwayLevel) continue;
                         context.setBlock(x, y, z, wallBlock);
