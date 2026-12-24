@@ -1,6 +1,8 @@
 
 # CHANGELOG
 
+# 11.5
+
 # 11.4
 
 - Add 26.4 compatibility
