@@ -10,15 +10,15 @@ office_lights:
 
 office_portal:
   class: EndGateway
-  target_world: world_bliss
-  height: 10
-  size: 8
+  target_world: world_sublands
+  height: 4
+  size: 2
   position: 8
 
 office_lobby_portal:
   class: EndGateway
   target_world: world_lobby
-  height: 10
+  height: 4
   size: 2
   position: 2
 
@@ -28,9 +28,15 @@ office_furniture:
   populator:
     class: Spawn
     spawn_offset: 0.5,-0.05,0.5
+    search_y: 2
     types:
       modern_table: 5
       office_chair: 20
       office_table: 5
       white_table: 10
       none: 60
+
+office_exit_elevator:
+  class: Schematic
+  y_offset: 1
+  schematic: liminal/office_exit

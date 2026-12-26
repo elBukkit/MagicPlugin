@@ -1,0 +1,24 @@
+sublands_entrance:
+  class: Schematic
+  schematic: liminal/sublands_entrance
+
+sublands_room:
+  class: Schematic
+  schematic: liminal/sublands_room1
+
+sublands_exit:
+  class: Sequence
+  populators:
+    - sublands_exit_room
+    - sublands_exit_portal
+
+sublands_exit_room:
+  class: Schematic
+  schematic: liminal/sublands_exit
+
+sublands_exit_portal:
+  class: EndGateway
+  target_world: world_bliss
+  height: 10
+  size: 2
+  position: 8

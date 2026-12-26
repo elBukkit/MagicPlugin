@@ -5,6 +5,8 @@ worlds:
     name: "&aThe Neighborhood"
   world_concrete:
     name: "&8The Concrete Wastes"
+  world_sublands:
+    name: "&7The Sublands"
   world_lobby:
     name: "&6The Lobby"
   world_office:

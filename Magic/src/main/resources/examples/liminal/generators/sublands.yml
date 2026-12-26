@@ -1,0 +1,23 @@
+sublands:
+  class: Sequence
+  generators:
+    - bedrock
+    - sublands_random
+
+sublands_random:
+  class: Random
+  generators:
+    sublands_rooms:
+      weight: 1
+    sublands_exit:
+      distance: 512 | 2048
+      weight: 0.2
+      frequency: 4
+
+sublands_rooms:
+  class: Switch
+  generators:
+    sublands_entrance:
+      x: 0
+      z: 0
+  fallback: sublands_room

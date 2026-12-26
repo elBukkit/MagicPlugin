@@ -76,6 +76,7 @@ pools_dark_features:
 
 pools_light_mobs:
   class: Spawn
+  search_y: 4
   types:
     hopper: 0.05
     pink_floaty: 0.02
@@ -84,6 +85,7 @@ pools_light_mobs:
 
 pools_dark_mobs:
   class: Spawn
+  search_y: 4
   types:
     hopper: 0.01
     none: 1

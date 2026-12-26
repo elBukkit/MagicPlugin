@@ -1,0 +1,9 @@
+sublands:
+  inherit: liminal_base
+  world: world_sublands
+  generator: sublands
+  time: 18000
+  spawn: 8,-28,8
+  bedrock_level: -30
+  ground_level: -29
+  ambient_sound_time: 60 | 600
