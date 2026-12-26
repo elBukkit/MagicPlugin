@@ -5,17 +5,17 @@ bliss_houses:
       weight: 10
       populator:
         class: Schematic
-        schematic: liminal_big_house
+        schematic: liminal/house_big
     liminal_medium_house:
       weight: 20
       populator:
         class: Schematic
-        schematic: liminal_medium_house
+        schematic: liminal/house_medium
     liminal_small_house:
       weight: 30
       populator:
         class: Schematic
-        schematic: liminal_small_house
+        schematic: liminal/house_small
     house_1:
       weight: 1
       populator:
