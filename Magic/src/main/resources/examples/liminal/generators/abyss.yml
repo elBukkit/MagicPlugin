@@ -40,3 +40,17 @@ abyss:
     - abyss_barrier
     - abyss_floor
     - abyss_magma
+    - abyss_platforms
+
+abyss_platforms:
+  class: Switch
+  generators:
+    abyss_start_platform:
+      x: 0
+      z: 0
+
+abyss_start_platform:
+  class: Sequence
+  generators:
+    - abyss_oil_rig_platform
+    - abyss_oil_rig_base

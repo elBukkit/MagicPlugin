@@ -25,6 +25,7 @@ public class SchematicPopulator extends BaseBlockPopulator {
     private List<String> schematicNames;
     private Map<String, Schematic> schematicCache = new HashMap<>();
     private IntegerRange position;
+    private Vector location;
     private SearchType searchType = SearchType.AREA_UP_MIN;
     private boolean fillAir = false;
     private boolean shiftToFit = true;
@@ -37,6 +38,7 @@ public class SchematicPopulator extends BaseBlockPopulator {
             world.getController().getLogger().warning("Schematic populator missing 'schematic' name");
             return false;
         }
+        location = ConfigUtils.getVector(config, "location");
         position = IntegerRange.fromConfig(getLogger(), config, "position", 0, 0);
         searchType = ConfigUtils.parseEnum(config, "search", SearchType.AREA_UP_MIN, getLogger());
         fillAir = config.getBoolean("fill_air", fillAir);
@@ -64,15 +66,17 @@ public class SchematicPopulator extends BaseBlockPopulator {
         final BoundingBox bounds = context.getBounds();
         final Vector maxSize = bounds.size();
         final int sizeY = size.getBlockY();
-        final int startXBase = position.getRandom(random);
-        final int startZBase = position.getRandom(random);
+        final int locationX = location != null ? location.getBlockX() : 0;
+        final int locationZ = location != null ? location.getBlockZ() : 0;
+        final int startXBase = position.getRandom(random) + locationX;
+        final int startZBase = position.getRandom(random) + locationZ;
         final int sizeXBase = Math.min(size.getBlockX(), maxSize.getBlockZ());
         final int sizeZBase = Math.min(size.getBlockZ(), maxSize.getBlockX());
         final int startX = shiftToFit ? Math.min(startXBase, bounds.getMax().getBlockX() - sizeXBase) : startXBase;
         final int startZ = shiftToFit ? Math.min(startZBase,  bounds.getMax().getBlockZ() - sizeZBase) : startZBase;
         final int sizeX = shiftToFit ? sizeXBase : Math.min(sizeXBase, bounds.getMax().getBlockX() - startX);
         final int sizeZ = shiftToFit ? sizeZBase : Math.min(sizeZBase, bounds.getMax().getBlockZ() - startZ);
-        final int groundLevel = world.getGroundLevel();
+        final int groundLevel = location != null ? location.getBlockY() : world.getGroundLevel();
         final int startY = context.searchArea(searchType, startX, groundLevel, startZ, startX + sizeX, startZ + sizeZ);
         final int maxHeight = context.getMaxHeight();
         for (int dx = 0; dx < sizeX; dx++) {

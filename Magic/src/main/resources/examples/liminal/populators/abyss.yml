@@ -13,3 +13,16 @@ abyss_magma_block:
   height: 3 | 12
   position: 0 | 15
   search: none
+
+abyss_oil_rig_platform:
+  class: Schematic
+  schematic: liminal/oil_rig_platform
+  location: 0,265,0
+  search: none
+
+abyss_oil_rig_base:
+  class: Schematic
+  schematic: liminal/oil_rig_base
+  location: 7,219,16
+  search: none
+
