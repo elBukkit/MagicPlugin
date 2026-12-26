@@ -297,6 +297,10 @@ public class CustomProjectileAction extends CompoundAction
 
     @Override
     public boolean next(CastContext context) {
+        // The last hit is not over until the projectile detaches
+        if (attachedDeadline > 0) {
+            return true;
+        }
         return !missed && entityHitCount < entityHitLimit && blockHitCount < blockHitLimit;
     }
 
@@ -867,8 +871,17 @@ public class CustomProjectileAction extends CompoundAction
 
     protected SpellResult finishAttach() {
         attachedDeadline = 0;
-        finishEffects();
+        finishHit();
         return startActions();
+    }
+
+    /**
+     * Clean up after a hit, unless the projectile has hits left and is going to keep flying.
+     */
+    private void finishHit() {
+        if (!next(actionContext)) {
+            finishEffects();
+        }
     }
 
     protected void finishEffects() {
@@ -899,7 +912,7 @@ public class CustomProjectileAction extends CompoundAction
     }
 
     protected SpellResult headshot() {
-        finishEffects();
+        finishHit();
         if (actionContext == null) {
             return SpellResult.NO_ACTION;
         }
@@ -911,7 +924,7 @@ public class CustomProjectileAction extends CompoundAction
         if (attachDuration > 0) {
             return attach();
         }
-        finishEffects();
+        finishHit();
         if (actionContext == null) {
             return SpellResult.NO_ACTION;
         }
